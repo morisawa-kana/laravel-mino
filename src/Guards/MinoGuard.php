@@ -115,6 +115,17 @@ class MinoGuard implements Guard
         return $this->provider->validateCredentials($user, $credentials);
     }
 
+    public function tokenById(int $userId): string
+    {
+        $user = $this->provider->retrieveById($userId);
+
+        if ($user === null) {
+            throw new AuthenticationException(self::ACCESS_DENIED);
+        }
+
+        return $this->generateToken($user);
+    }
+
     public function generateToken(Authenticatable $user)
     {
         if ($this->exp === 0) {
