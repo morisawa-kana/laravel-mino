@@ -155,7 +155,7 @@ class MinoGuard implements Guard
         }
         $user = $this->provider->retrieveById($userId);
 
-        if (! $user || ! $user instanceof MinoSubject) {
+        if (! $user instanceof MinoSubject) {
             throw new AuthenticationException(self::ACCESS_DENIED);
         }
 
@@ -200,7 +200,7 @@ class MinoGuard implements Guard
                 return (int) $payload['id'];
             }
             $user = $this->provider->retrieveById($payload['id']);
-            if (! $user || ! $user instanceof MinoSubject) {
+            if (! $user instanceof MinoSubject) {
                 throw new AuthenticationException(self::ACCESS_DENIED);
             }
             if ($payload['model'] !== hash('sha3-256', get_class($user))) {
