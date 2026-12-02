@@ -195,7 +195,7 @@ class MinoGuard implements Guard
             }
             $cache = MinoVault::get($this->name, $payload['id']);
             if ($cache) {
-                $this->validateState($cache['hash'], $payload['hash'], $cache['banned'], $cache['exp']);
+                $this->validateState($cache['hash'], $payload['hash'], $cache['banned'], $payload['exp']);
 
                 return (int) $payload['id'];
             }
